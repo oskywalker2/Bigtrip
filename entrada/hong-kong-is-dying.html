@@ -9,6 +9,25 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#16283f">
+<script>
+/* Al navegar entre páginas (categorías incluidas) empezar arriba del
+   todo, sin la restauración de scroll del navegador. Si la URL trae
+   ancla legítima (p. ej. #comentarios), se respeta. */
+(function () {
+  if (window.location.hash) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.location.hash) window.scrollTo(0, 0);
+  });
+  window.addEventListener('load', function () {
+    if (!window.location.hash) window.scrollTo(0, 0);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !window.location.hash) window.scrollTo(0, 0);
+  });
+})();
+</script>
 <link rel="stylesheet" href="../estilo.css">
 <link rel="alternate" type="application/rss+xml" title="Big Trip Asia" href="../feed.xml">
 </head>
@@ -34,7 +53,6 @@
 <a href="../categoria/photos.html">Photos</a>
 <a href="../scrapbook.html">Scrapbook</a>
 <a href="../friends.html">Friends</a>
-<a class="suscribir" href="../feed.xml" title="Subscribe to the feed">Subscribe</a>
 </div></div>
 <div class="envoltura">
 <main>
