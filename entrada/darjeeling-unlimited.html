@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darjeeling Unlimited · Big Trip Asia</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#16283f">
 <link rel="stylesheet" href="../estilo.css">
 <link rel="alternate" type="application/rss+xml" title="Big Trip Asia" href="../feed.xml">
 </head>
@@ -75,6 +80,59 @@ document.getElementById('siguiente-cita').addEventListener('click', function (e)
   e.preventDefault(); indiceCita++; mostrarCita();
 });
 mostrarCita();
+</script>
+<script>
+/* Slideshow tipo Flickr: varias galerías por página, autoplay pausable,
+   teclado (flechas con la galería enfocada) y miniaturas clicables. */
+(function () {
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slideshow]').forEach(function (ss) {
+    var slides = ss.querySelectorAll('.ss-slide');
+    var minis = ss.querySelectorAll('.ss-mini');
+    if (!slides.length) return;
+    var titulo = ss.querySelector('.ss-titulo');
+    var contador = ss.querySelector('.ss-contador');
+    var enlace = ss.querySelector('.ss-flickr');
+    var play = ss.querySelector('.ss-play');
+    var i = 0, timer = null, reproduciendo = false;
+    function mostrar(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('activa', k === i); });
+      minis.forEach(function (m, k) { m.classList.toggle('activa', k === i); });
+      titulo.textContent = slides[i].getAttribute('data-titulo') || '';
+      contador.textContent = (i + 1) + ' de ' + slides.length;
+      enlace.href = slides[i].getAttribute('data-flickr');
+      if (minis[i]) minis[i].scrollIntoView({block: 'nearest', inline: 'nearest'});
+    }
+    function parar() {
+      reproduciendo = false;
+      if (timer) { clearInterval(timer); timer = null; }
+      play.innerHTML = '&#9654;';
+    }
+    function arrancar() {
+      if (slides.length < 2) { play.style.display = 'none'; return; }
+      reproduciendo = true;
+      timer = setInterval(function () { mostrar(i + 1); }, 4000);
+      play.innerHTML = '&#10074;&#10074;';
+    }
+    ss.querySelector('.ss-ant').addEventListener('click', function () { parar(); mostrar(i - 1); });
+    ss.querySelector('.ss-sig').addEventListener('click', function () { parar(); mostrar(i + 1); });
+    minis.forEach(function (m, k) {
+      m.addEventListener('click', function () { parar(); mostrar(k); });
+    });
+    play.addEventListener('click', function () { reproduciendo ? parar() : arrancar(); });
+    ss.addEventListener('mouseenter', function () { if (reproduciendo) { clearInterval(timer); timer = null; } });
+    ss.addEventListener('mouseleave', function () {
+      if (reproduciendo && !timer) timer = setInterval(function () { mostrar(i + 1); }, 4000);
+    });
+    ss.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); parar(); mostrar(i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); parar(); mostrar(i + 1); }
+    });
+    mostrar(0);
+    if (reducido) parar(); else arrancar();
+  });
+})();
 </script>
 </body>
 </html>
