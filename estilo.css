@@ -117,6 +117,12 @@ html,body{overflow-x:hidden}
 .fijada{margin-bottom:2.4rem;padding-bottom:1.6rem;border-bottom:1px solid var(--linea)}
 .fijada .byline{margin-bottom:.6rem}
 .fijada img{display:block;margin:0 auto}
+/* collage de países: enlace invisible sobre cada polaroid */
+.collage-paises{position:relative;display:block;max-width:600px;margin:0 auto}
+.collage-paises img{display:block;width:100%;height:auto}
+.collage-zona{position:absolute;display:block;cursor:pointer;border-radius:4px}
+.collage-zona:hover,.collage-zona:focus-visible{background:rgba(255,213,79,.28);
+ outline:2px solid rgba(22,40,63,.65);outline-offset:-2px}
 .fijada .voluntariado{text-align:center;margin:.6rem 0 0}
 .paginacion{text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:.95rem;margin:1.6rem 0}
 .lista{list-style:none;padding:0}
