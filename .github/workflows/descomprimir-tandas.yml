@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'tandas/*.zip'
+      - 'tandas/*.txt'
+      - 'tandas/*.b64'
 permissions:
   contents: write
 jobs:
@@ -10,14 +12,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descomprimir zips en la raíz y borrarlos
+      - name: Intercambiar Scrapbook/Friends, descomprimir y decodificar
         run: |
-          for z in tandas/*.zip; do unzip -o "$z"; done
+          if [ -f tandas/intercambiar-scrapbook-friends.txt ]; then
+            git mv img/scrapbook img/scrapbook-tmp
+            git mv img/friends img/scrapbook
+            git mv img/scrapbook-tmp img/friends
+          fi
+          for z in tandas/*.zip; do [ -e "$z" ] && unzip -o "$z"; done
+          for b in tandas/*.b64; do
+            [ -e "$b" ] || continue
+            nombre=$(basename "$b" .b64)
+            destino=$(echo "$nombre" | sed 's/__/\//g')
+            mkdir -p "$(dirname "$destino")"
+            base64 -d "$b" > "$destino"
+          done
           rm -rf tandas
       - name: Commit del resultado
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Imágenes Big Trip: tandas descomprimidas" || echo "Sin cambios"
+          git commit -m "Scrapbook y Friends corregidos: álbumes intercambiados y fotos completadas" || echo "Sin cambios"
           git push
